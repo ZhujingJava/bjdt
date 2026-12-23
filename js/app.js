@@ -33,7 +33,7 @@
     END = 2027.6; // DUR：一段线从头画到尾用掉的“年数”
 
   /* ---------- 数据 ---------- */
-  // 年底运营里程（公里）。1999、2002、2003、2007、2009 按各线长度累加，其余见页尾来源
+  // 年底运营里程（公里）。1999、2002、2003、2007、2009、2026 按各线长度累加，其余见页尾来源
   const OFF = {
     1969: 23.6,
     1984: 39.7,
@@ -62,6 +62,7 @@
     2023: 836,
     2024: 879,
     2025: 909,
+    2026: 987, // 909 加 22 号线的约 78 公里；官方公布总里程后改这里
   };
   const YEARS = Object.keys(OFF).map(Number),
     added = (y) => OFF[y] - (OFF[YEARS[YEARS.indexOf(y) - 1]] || 0);
@@ -168,7 +169,7 @@
     shBase: 0.16,
     shTwist: 0.9,
     aura: [0.3, 0.42, 0.7],
-    bar: [-50, 0, 0, 1.75, 0.36],
+    bar: [-50, 0, 0, 1.72, 0.36],
     ringAt: RA,
     f: RING,
     stag: 0.6,
@@ -192,7 +193,8 @@
     [p[0] + r, 0, p[1] + r * 0.6],
   ];
   const ALL = pick(() => true),
-    CORE = ALL.filter((p) => p[0] > -26 && p[2] < 27),
+    CITY = pick((s) => s.l.id !== '22'), // 22 号线一直伸到平谷，看城里时不算它
+    CORE = CITY.filter((p) => p[0] > -26 && p[2] < 27),
     P1 = pick((s) => s.y === 1969);
 
   /* 每个节点：看哪里、什么角度、标哪些站 */
@@ -407,6 +409,19 @@
         ['6', '潞阳', '6号线'],
       ],
     },
+    {
+      id: 'y2026',
+      c: '22',
+      in: [2026.5, 2027],
+      az: 0.16,
+      el: 0.62,
+      tags: [
+        ['22', '红庙'],
+        ['22', '燕郊', '燕郊，进入河北'],
+        ['22', '马坊物流港', '马坊，回到北京'],
+        ['22', '平谷'],
+      ],
+    },
   ];
   CH.forEach((c) => {
     c.node = document.getElementById(c.id);
@@ -467,11 +482,13 @@
     }
     return { tx: t[0], ty: t[1], tz: t[2], d: Math.max(d, minD || 0), az, el, fov, ox: (r[0] + r[2]) / V.W - 1, oy: 1 - (r[1] + r[3]) / V.H };
   }
-  const rim = (m, r) => {
+  // 年轮最外圈的真实轮廓。22 号线伸得远，圈形往东鼓出一块，不能当圆来取景
+  const rim = (m) => {
     const a = M4.trs(m[0], m[1], m[2], m[3], m[4]),
       o = [];
-    for (let i = 0; i < 24; i++) {
-      const p = M4.apply(a, 20 * r * Math.cos((i / 24) * 6.2832), 20 * r * Math.sin((i / 24) * 6.2832), 0);
+    for (let i = 0; i < 36; i++) {
+      const th = (i / 36) * 6.2832,
+        p = scene ? scene.ringWorld(2027, 1, th, { ringAt: m, bowl: BASE.bowl }) : M4.apply(a, 21 * Math.cos(th), 21 * Math.sin(th), 0);
       o.push([p[0], p[1], p[2]]);
     }
     return o;
@@ -501,8 +518,8 @@
 
     // 首屏与隧道
     const ringV = desk
-      ? fit(rim(RA, 1), 0.42, 0.28, [W * 0.43, H * 0.03, W * 1.0, H * 0.97])
-      : fit(rim(RA, 1), 0.34, 0.3, [-W * 0.02, 30, W * 1.02, H * 0.47]);
+      ? fit(rim(RA), 0.42, 0.28, [W * 0.43, H * 0.035, W * 0.985, H * 0.965])
+      : fit(rim(RA), 0.34, 0.3, [W * 0.02, 22, W * 0.98, clamp(top($('.hero h1')) - 4, H * 0.3, H * 0.47)]);
     const d0 = secTop('dive'),
       d1 = d0 + secH('dive'),
       axis = { tx: 0, ty: 7, az: 0, el: 0, fov: desk ? 60 : 74, ox: 0, oy: 0 };
@@ -523,7 +540,7 @@
     const b0 = secTop('before'),
       b1 = b0 + secH('before'),
       wide = desk ? [W * 0.1, H * 0.12, W * 0.95, H * 0.95] : [-W * 0.3, H * 0.2, W * 1.3, H * 0.75];
-    const dawn = fit(ALL, -0.22, 0.3, wide),
+    const dawn = fit(CITY, -0.22, 0.3, wide),
       dark = { T: 1960, f: MAP, aura: tone('1') };
     add(b0 + 0.1 * H, dawn, dark, { d: dawn.d * 1.12, world: 0.42 });
     add(b1 - 1.1 * H, dawn, dark, { world: 0.42 });
@@ -560,7 +577,7 @@
       pr = desk ? [W * 0.06, H * 0.4, W - 150, H - 74] : [20, H * 0.46, W - 20, H - 64],
       unit = (pr[2] - pr[0]) / 100,
       sy = ((pr[3] - pr[1]) * 0.94) / unit / 108;
-    bars = [-50, 0, 0, 1.75, sy];
+    bars = [-50, 0, 0, 1.72, sy];
     const barV = fit(
         [
           [-50, 0, 0],
@@ -575,7 +592,7 @@
       ),
       barS = { f: BARS, bar: bars, aura: [0.3, 0.42, 0.7], glow: 0.26 };
     const full = fit(ALL, 0.28, 0.8, box);
-    add(p0 - 0.5 * H, full, S_MAP, { T: END, bar: bars, az: 0.36, aura: tone('18') });
+    add(p0 - 0.5 * H, full, S_MAP, { T: END, bar: bars, az: 0.36, aura: tone('22') });
     add(p0 + 0.5 * H, barV, barS, { stag: 0.6, arc: 5 });
     add(p1 + 4, barV, barS);
 
@@ -583,8 +600,8 @@
     const e0 = secTop('explore'),
       e1 = e0 + secH('explore'),
       er = desk ? [W * 0.06 + 372, 70, W - 150, H - 235] : [14, 66, W - 14, H * 0.47];
-    const lifted = ALL.concat(ALL.filter((_, i) => i % 5 === 0).map((p) => [p[0], 57 * UP, p[2]]));
-    exV = { map: fit(ALL, 0.2, 0.86, er), strata: fit(lifted, 0.42, 0.3, er), ring: fit(rim(RB, 1.02), 0.34, 0.26, er) };
+    const lifted = ALL.concat(ALL.filter((_, i) => i % 5 === 0).map((p) => [p[0], 58 * UP, p[2]]));
+    exV = { map: fit(ALL, 0.2, 0.86, er), strata: fit(lifted, 0.42, 0.3, er), ring: fit(rim(RB), 0.34, 0.26, er) };
     const exS = Object.assign({}, S_MAP, { bar: BASE.bar, ringAt: RB, wMap: desk ? 1.35 : 0.95 });
     add(p1 + 8, exV.map, exS);
     add(e1 + 4, exV.map, exS);
@@ -592,9 +609,11 @@
     // 下一圈：全部轨道重新盘回年轮
     const n0 = secTop('next'),
       n1 = n0 + secH('next'),
-      nr = desk ? [W * 0.42, H * 0.07, W - 118, H * 0.96] : [W * 0.02, 74, W * 0.98, H * 0.6];
+      nr = desk
+        ? [Math.max(W * 0.42, $('.next-in').getBoundingClientRect().right + 28), H * 0.07, W - 118, H * 0.96]
+        : [W * 0.02, 74, W * 0.98, H * 0.6];
     const nm = fit(ALL, 0.1, 0.8, desk ? [W * 0.36, 60, W - 60, H - 60] : nr),
-      nv = fit(rim(RB, 1.05), 0.36, 0.2, nr),
+      nv = fit(rim(RB), 0.36, 0.2, nr),
       ns = Object.assign({}, S_RING, { ringAt: RB, wRing: 0.068, fut: 1.3 });
     add(e1 + 8, nm, S_MAP, { ringAt: RB });
     add(n0 - 0.42 * H, nm, S_MAP, { ringAt: RB });
@@ -669,18 +688,22 @@
   const vis = new Float32Array(40).fill(1),
     LAYER = 1.7,
     UP = 0.62 * LAYER; // UP：地层形态里，每晚一年抬高多少公里
-  const NOTE = { map: '轨道在城市里的真实走向。', strata: '越晚开通的线，抬得越高。', ring: '按通车先后，从里往外盘成一圈一圈。' };
+  const NOTE = {
+    map: '轨道在城市里的真实走向。',
+    strata: '越晚开通的线，抬得越高。',
+    ring: '按通车先后，从里往外盘。虚线是到 2030 年还差的 63 公里。',
+  };
   const hitTag = make('div', 'tag');
   hitTag.append(make('i'), make('span'));
   $('#tags').append(hitTag);
-  const layers = [1969, 1984, 2003, 2010, 2017, 2025].map((year) => {
+  const layers = [1969, 1984, 2003, 2010, 2017, 2026].map((year) => {
     const e = make('div', 'tag yr');
     e.append(make('i'), make('span', '', String(year)));
     $('#tags').append(e);
     return { e, year, x: -34, z: 24, y: 0, w: 0 };
   });
   const nextTag = make('div', 'tag');
-  nextTag.append(make('i'), make('span', '', '22 号线，还没闭合的一圈'));
+  nextTag.append(make('i'), make('span', '', '到 2030 年，还差 63 公里'));
   nextTag.style.setProperty('--c', D.future.g);
   $('#tags').append(nextTag);
   function explore(s, dt) {
@@ -739,7 +762,7 @@
       s.f0 = s.f1 = MAP;
       s.mix = 1;
     }
-    s.fut = ex.T > END - 0.7 ? 0.45 + 0.55 * r : 0;
+    s.fut = ex.T > END - 0.7 ? r : 0; // 虚线只是长度，没有走向，不上地图
     if (ex.T < END - 0.7 && r < 0.5) {
       s.win = 3;
       s.dim = 0.5;
@@ -757,7 +780,7 @@
       s.d *= 1 - 0.62 * f;
       if (!V.desk) s.oy -= 0.25 * f;
     }
-    for (let i = 0; i < 31; i++) {
+    for (let i = 0; i <= D.lines.length; i++) {
       const on = !ex.sel.size || ex.sel.has(i) ? 1 : 0.07;
       vis[i] += (on - vis[i]) * q;
     }
@@ -863,6 +886,7 @@
     '17',
     '18',
     '19',
+    '22',
     'BT',
     'DX',
     'YZ',
@@ -911,12 +935,16 @@
     const [y, m, k] = d.split('-').map(Number);
     return y + ' 年 ' + m + ' 月 ' + k + ' 日';
   };
+  const WAS = { 运河商务区: '通州北关' }; // 改过名的站，用原名也能查到
   const stations = new Map();
   D.lines.concat([D.future]).forEach((l, li) =>
     l.st.forEach((s) => {
       let o = stations.get(s[0]);
       if (!o)
-        stations.set(s[0], (o = { name: s[0], py: (s[1] || '').toLowerCase().replace(/[^a-z0-9]/g, ''), x: s[2] / 100, z: -s[3] / 100, on: [] }));
+        stations.set(
+          s[0],
+          (o = { name: s[0], py: (s[1] || '').toLowerCase().replace(/[^a-z0-9]/g, ''), x: s[2] / 100, z: -s[3] / 100, on: [], was: WAS[s[0]] || '' }),
+        );
       o.on.push({ l, li, d: s[4] });
     }),
   );
@@ -942,7 +970,7 @@
                 ? 1
                 : py && py === v.replace(/\s/g, '') && o.py.startsWith(py)
                   ? 2
-                  : o.name.toLowerCase().includes(v)
+                  : o.name.toLowerCase().includes(v) || (o.was && o.was.includes(v))
                     ? 3
                     : 9,
             o,
@@ -953,7 +981,7 @@
           .map((a) => a[1]);
     sug.textContent = '';
     list.forEach((o, i) => {
-      const li = make('li', '', o.name),
+      const li = make('li', '', o.name + (o.was ? '（原' + o.was + '）' : '')),
         sm = make('small');
       li.id = 'sug-' + i;
       li.setAttribute('role', 'option');
@@ -993,19 +1021,27 @@
     if (!a.d) p.append(nm(a.l.name) + '车站，还没有开通。');
     else {
       const [y, m, k] = a.d.split('-').map(Number),
-        days = Math.floor((Date.now() - new Date(y, m - 1, k)) / 864e5),
+        days = Math.floor((Date.now() - Date.UTC(y, m - 1, k) + 288e5) / 864e5), // 按北京时间算
         same = o.on.filter((n) => n.d === a.d),
-        rest = o.on.filter((n) => n.d !== a.d);
+        first = same.filter((n) => y < 1984 || n.l.secs.some((s) => s[2] === a.d)), // 这一天随整段线路开通的；没有，就是后来补开的站
+        on = first.length ? first : same,
+        names = on.map((n) => nm(n.l.name)).join('、');
       p.append(
-        (cn(a.d) + '随 ' + same.map((n) => nm(n.l.name)).join('、') + '开通，到今天 ').replace(/随 (?=[^\dA-Z])/, '随'),
-        make('b', '', days.toLocaleString('en-US')),
-        ' 天。那年年底，全网 ',
+        (cn(a.d) + (first.length ? '随 ' + names + '开通' : '在 ' + names + '上启用')).replace(/([随在]) (?=[^\dA-Z])/, '$1'),
+        ...(days > 0
+          ? ['，到今天 ', make('b', '', days.toLocaleString('en-US')), ' 天。']
+          : days
+            ? ['，还有 ', make('b', '', String(-days)), ' 天。']
+            : ['，就在今天。']),
+        y === 2026 ? '算上 22 号线，全网约 ' : '那年年底，全网 ',
         make('b', '', fmtKm(kmYear(y))),
         ' 公里。',
       );
-      rest.forEach((n) => {
-        box.append(make('p', '', nm(n.l.name) + (n.d ? '在 ' + cn(n.d) + '接入。' : '还没有接入。')));
+      o.on.forEach((n) => {
+        if (on.includes(n)) return;
+        box.append(make('p', '', nm(n.l.name) + (n.d === a.d ? '从同一天起在这里停车。' : n.d ? '在 ' + cn(n.d) + '接入。' : '还没有接入。')));
       });
+      if (o.was) box.append(make('p', '', '原名' + o.was + '，随 22 号线开通改为现名。'));
       if (o.name === '八角游乐园') box.append(make('p', '', '因 1 号线支线施工，目前封闭。'));
     }
     const back = make('button', '', '回到全图');
@@ -1024,7 +1060,7 @@
       ex.fz = o.z;
     }
     ex.hit = o;
-    ex.sel = new Set(o.on.map((n) => n.li).filter((i) => i < 30));
+    ex.sel = new Set(o.on.map((n) => n.li)); // 选中这一站所在的线
     press();
     ex.touched = true;
     ex.tzoom = 1;
@@ -1071,7 +1107,7 @@
     tops = [];
   let tipY = 0,
     over = null;
-  [1969, 1984, 2000, 2010, 2025].forEach((y) => {
+  [1969, 1984, 2000, 2010, 2026].forEach((y) => {
     const e = make('span', '', String(y));
     axis.append(e);
     ticks.push({ y, e });
@@ -1240,7 +1276,7 @@
     NS = 'http://www.w3.org/2000/svg',
     el = (n) => core.appendChild(document.createElementNS(NS, n)),
     rod = el('polyline');
-  const marks = [1969, 2025, 2010, 1987, 2003, 2019, 2014, 2008, 2021, 2012, 2017, 2023].map((y) => {
+  const marks = [1969, 2026, 2010, 1987, 2003, 2019, 2014, 2008, 2021, 2012, 2017, 2023].map((y) => {
     const c = el('circle'),
       t = el('text');
     c.setAttribute('r', 2.6);
@@ -1253,7 +1289,7 @@
     const th = -0.5,
       P = (y, f) => scene.project.apply(null, scene.ringWorld(y, f, th, s)),
       a = P(1969, 0.02),
-      b = P(2025, 1),
+      b = P(2026, 1),
       put1 = [];
     let line = '';
     YEARS.forEach((y) =>
@@ -1281,7 +1317,7 @@
 
   /* ---------- 逐帧 ---------- */
   const CAP = {
-    2026: '到 12 月 23 日，今年还没有新线',
+    2026: '22 号线开进河北',
     2021: '一天开通九条线（段）',
     2019: '大兴机场线，时速 160 公里',
     2014: '开始按里程计价',
@@ -1363,7 +1399,8 @@
     else {
       const now = zone === 'story' && CH.find((c) => c.id === mark.a),
         q = still ? 1 : 1 - Math.exp(-dt * 5);
-      for (let i = 0; i < 31; i++) lit[i] += ((now && now.only && !now.only.includes((D.lines[i] || D.future).id) ? 0.36 : 1) - lit[i]) * q;
+      for (let i = 0; i <= D.lines.length; i++)
+        lit[i] += ((now && now.only && !now.only.includes((D.lines[i] || D.future).id) ? 0.36 : 1) - lit[i]) * q;
       s.vis = lit;
     }
     if (!still) {
@@ -1409,12 +1446,12 @@
       else t.e.style.opacity = 0;
     });
     if (zone === 'next' && s.f1 === RING) {
-      const p = scene.ringWorld(2026, 0.62, 2.7, s);
+      const p = scene.ringWorld(2027, 0.62, 2.7, s);
       place({ e: nextTag, x: p[0], y: p[1], z: p[2], w: nextTag.offsetWidth }, ss(0.93, 1, s.f0 === RING ? 1 : s.mix));
     } else nextTag.style.opacity = 0;
     if (zone === 'story') {
       roll(odo.k, fmtKm(kmAt(s.T)));
-      set(odo.y, String(clamp(Math.floor(s.T - DUR + 0.001), 1965, 2025)));
+      set(odo.y, String(clamp(Math.floor(s.T - DUR + 0.001), 1965, 2026)));
       set(odo.l, String(linesAt(s.T)));
     }
     const od = ss(Y.d0 - 0.12 * H, Y.d0 + 0.2 * H, ys) * (1 - ss(Y.d1 - 1.24 * H, Y.d1 - 1.02 * H, ys));
@@ -1504,7 +1541,7 @@
             : id === 'pace'
               ? Y.p0 + 0.62 * H
               : id === 'next'
-                ? Y.n0 + (V.desk ? 0.55 : 0.46) * H
+                ? Y.n0 + (V.desk ? 0.47 : 0.46) * H
                 : id === 'before'
                   ? Y.b0 + 0.12 * H
                   : top(e);

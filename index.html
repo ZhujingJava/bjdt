@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>北京地铁年轮</title>
-<meta name="claude:search" content="北京地铁里程碑网站，从 1965 年动工讲到 2025 年底的 909 公里、30 条线。19 个节点依次展开：1969 年第一条线、1987 年环线闭合、2010 年五线同开、2024 年 3 号线和 12 号线等。3D 路网可以旋转、按年份回放，可以按站名查开通日期，另有历年票价、每年新增里程和资料来源。">
+<meta name="claude:search" content="北京地铁里程碑网站，从 1965 年动工讲到 2026 年 12 月 26 日开通的 22 号线，全网约 987 公里、31 条线。20 个节点依次展开：1969 年第一条线、1987 年环线闭合、2010 年五线同开、2026 年第一条跨省线等。3D 路网可以旋转、按年份回放，可以按站名查开通日期，另有历年票价、每年新增里程和资料来源。">
 <meta name="description" content="把北京所有的轨道按通车先后盘成年轮，再一年一年铺回城市里。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090c10">
 <meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2">
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
@@ -21,17 +21,20 @@
   <a class="brand" href="#top">北京地铁年轮</a>
   <button id="menu" type="button" aria-expanded="false" aria-controls="rail">年份</button>
 </header>
-<nav id="rail" aria-label="年份"><ol><li><a href="#top"><b>今天</b><span>年轮</span></a></li><li><a href="#before"><b>1953</b><span>地铁之前</span></a></li><li><a href="#y1965"><b>1965</b><span>动工</span></a></li><li><a href="#y1969"><b>1969</b><span>第一条线</span></a></li><li><a href="#y1971"><b>1971</b><span>凭介绍信乘车</span></a></li><li><a href="#y1984"><b>1984</b><span>沿着城墙</span></a></li><li><a href="#y1987"><b>1987</b><span>环线闭合</span></a></li><li><a href="#y1992"><b>1992</b><span>近十二年，一座站</span></a></li><li><a href="#y1999"><b>1999</b><span>长安街下面</span></a></li><li><a href="#y2002"><b>2002</b><span>往城外去</span></a></li><li><a href="#y2007"><b>2007</b><span>两块钱，随便坐</span></a></li><li><a href="#y2008"><b>2008</b><span>奥运前二十天</span></a></li><li><a href="#y2009"><b>2009</b><span>第一条 PPP 地铁</span></a></li><li><a href="#y2010"><b>2010</b><span>一个下午，五条线</span></a></li><li><a href="#y2013"><b>2013</b><span>第二个环</span></a></li><li><a href="#y2014"><b>2014</b><span>按里程计价</span></a></li><li><a href="#y2017"><b>2017</b><span>三种新列车</span></a></li><li><a href="#y2019"><b>2019</b><span>时速 160 公里</span></a></li><li><a href="#y2021"><b>2021</b><span>一天，九段</span></a></li><li><a href="#y2024"><b>2024</b><span>空号补上了</span></a></li><li><a href="#y2025"><b>2025</b><span>909 公里</span></a></li><li><a href="#pace"><b>57 年</b><span>快与慢</span></a></li><li><a href="#fares"><b>票价</b><span>一张票的价钱</span></a></li><li><a href="#explore"><b>线网</b><span>自己转一转</span></a></li><li><a href="#lines"><b>30 条</b><span>同一把尺子</span></a></li><li><a href="#next"><b>2030</b><span>下一圈</span></a></li></ol></nav>
+<nav id="rail" aria-label="年份"><ol><li><a href="#top"><b>今天</b><span>年轮</span></a></li><li><a href="#before"><b>1953</b><span>地铁之前</span></a></li><li><a href="#y1965"><b>1965</b><span>动工</span></a></li><li><a href="#y1969"><b>1969</b><span>第一条线</span></a></li><li><a href="#y1971"><b>1971</b><span>凭介绍信乘车</span></a></li><li><a href="#y1984"><b>1984</b><span>沿着城墙</span></a></li><li><a href="#y1987"><b>1987</b><span>环线闭合</span></a></li><li><a href="#y1992"><b>1992</b><span>近十二年，一座站</span></a></li><li><a href="#y1999"><b>1999</b><span>长安街下面</span></a></li><li><a href="#y2002"><b>2002</b><span>往城外去</span></a></li><li><a href="#y2007"><b>2007</b><span>两块钱，随便坐</span></a></li><li><a href="#y2008"><b>2008</b><span>奥运前二十天</span></a></li><li><a href="#y2009"><b>2009</b><span>第一条 PPP 地铁</span></a></li><li><a href="#y2010"><b>2010</b><span>一个下午，五条线</span></a></li><li><a href="#y2013"><b>2013</b><span>第二个环</span></a></li><li><a href="#y2014"><b>2014</b><span>按里程计价</span></a></li><li><a href="#y2017"><b>2017</b><span>三种新列车</span></a></li><li><a href="#y2019"><b>2019</b><span>时速 160 公里</span></a></li><li><a href="#y2021"><b>2021</b><span>一天，九段</span></a></li><li><a href="#y2024"><b>2024</b><span>空号补上了</span></a></li><li><a href="#y2025"><b>2025</b><span>909 公里</span></a></li><li><a href="#y2026"><b>2026</b><span>开进河北</span></a></li><li><a href="#pace"><b>57 年</b><span>快与慢</span></a></li><li><a href="#fares"><b>票价</b><span>一张票的价钱</span></a></li><li><a href="#explore"><b>线网</b><span>自己转一转</span></a></li><li><a href="#lines"><b>31 条</b><span>同一把尺子</span></a></li><li><a href="#next"><b>2030</b><span>下一圈</span></a></li></ol></nav>
 <div id="odo" aria-hidden="true"><b id="odo-k">23.6</b><span>公里</span><p><i id="odo-y">1969</i> 年 · <i id="odo-l">1</i> 条线</p></div>
 
 <main>
 <section class="hero" id="top">
   <div class="hero-in">
     <h1><span>北京地铁</span><b>年轮</b></h1>
-    <p class="lede">把北京的每一公里轨道按通车先后接成一根线，从里往外盘起来，就是这张图。最里面的红色是 1969 年的第一条线；圈与圈之间的空隙，是没有新线的年份。</p>
+    <p class="lede">把北京的每一公里轨道按通车先后接成一根线，从里往外盘起来，就是这张图。最里面的红色是 1969 年的第一条线，最外面的粉色是 22 号线；圈与圈之间的空隙，是没有新线的年份。</p>
     <a class="cta" href="#dive"><span>往里走，回到 1969</span></a>
   </div>
-  <dl class="hero-n"><div><dt>公里</dt><dd>909</dd></div><div><dt>条线</dt><dd>30</dd></div><div><dt>座车站</dt><dd>423</dd></div></dl>
+  <div class="hero-b">
+    <dl class="hero-n"><div><dt>公里</dt><dd>987</dd></div><div><dt>条线</dt><dd>31</dd></div><div><dt>座车站</dt><dd>440</dd></div></dl>
+    <p><a href="#y2026">含 2026 年 12 月 26 日开通的 22 号线</a></p>
+  </div>
 </section>
 
 <section class="dive" id="dive" aria-label="穿过年轮，回到 1969 年">
@@ -229,13 +232,22 @@
       <ul class="ln"><li style="--c:#7960fa">18号线</li><li style="--c:#10b7b7">17号线</li><li style="--c:#c28f0a">6号线</li></ul>
     </div>
   </article>
+  <article class="ch" id="y2026">
+    <div class="card">
+      <p class="when"><time datetime="2026-12-26"><b>2026</b><span>12 月 26 日</span></time></p>
+      <h3>开进河北</h3>
+      <p>22 号线从红庙到平谷，约 78 公里，20 座车站，其中 5 座在河北三河。这是京冀之间第一条跨省的地铁。</p><p>最高时速 160 公里，燕郊到红庙约 37 分钟。14 号线红庙站同日启用，可以换乘。</p>
+      <dl class="nums"><div><dt>公里，909 加 78</dt><dd>987</dd></div><div><dt>条线</dt><dd>31</dd></div></dl>
+      <ul class="ln"><li style="--c:#fec4ce">22号线</li></ul>
+    </div>
+  </article>
 </section>
 
 <section class="pace" id="pace">
   <div class="pace-pin">
     <div class="pace-t">
-      <h2>前 31 年 54 公里，后 25 年 855 公里</h2>
-      <p>把所有轨道拆开，按通车年份重新摞起来，一根细线是 1 公里。最高的是 2010 年：一年开通 108 公里，比 1969 到 2002 年修好的全部线路还长。</p>
+      <h2>前 31 年 54 公里，后 26 年 933 公里</h2>
+      <p>把所有轨道拆开，按通车年份重新摞起来，一根细线是 1 公里。最高的是 2010 年：一年开通 108 公里，比 1969 到 2002 年修好的全部线路还长。第二高的是 2026 年，78 公里全来自 22 号线。</p>
     </div>
     <div id="axis" aria-hidden="true"></div>
     <div id="tip" role="status" hidden></div>
@@ -251,7 +263,7 @@
     <ol><li style="--w:6"><b>3 元</b><span>6 公里内</span></li><li style="--w:6"><b>4 元</b><span>到 12 公里</span></li><li style="--w:10"><b>5 元</b><span>到 22 公里</span></li><li style="--w:10"><b>6 元</b><span>到 32 公里</span></li><li style="--w:20"><b>7 元</b><span>再往后，每 20 公里加 1 元</span></li></ol>
     <p class="note">首都机场线、大兴机场线单独计价。</p>
   </div>
-  <details class="tbl"><summary>每年开通了什么</summary><div class="tw"><table><thead><tr><th scope="col">年份</th><th scope="col">新增</th><th scope="col">年底</th><th scope="col">开通的线路或区段</th></tr></thead><tbody id="years"></tbody></table></div><p class="note">单位：公里。1999、2002、2003、2007、2009 年的年底里程按各线长度累加，其余来自公开报道。柱图的高度按地图上的轨道长度画，和官方里程略有出入。</p></details>
+  <details class="tbl"><summary>每年开通了什么</summary><div class="tw"><table><thead><tr><th scope="col">年份</th><th scope="col">新增</th><th scope="col">年底</th><th scope="col">开通的线路或区段</th></tr></thead><tbody id="years"></tbody></table></div><p class="note">单位：公里。1999、2002、2003、2007、2009 年的年底里程按各线长度累加，2026 年是 909 公里加上 22 号线的约 78 公里，其余来自公开报道。柱图的高度按地图上的轨道长度画，和官方里程略有出入。</p></details>
 </section>
 </div>
 
@@ -277,7 +289,7 @@
   </div>
   <div class="ex-z"><button type="button" id="zin" aria-label="放大">+</button><button type="button" id="zout" aria-label="缩小">−</button></div>
   <div class="ex-b panel">
-    <div class="play"><button type="button" id="play" aria-label="从 1969 年开始播放"><i></i></button><p><b id="ex-y">2026</b><span id="ex-k">909 公里 · 30 条线</span></p></div>
+    <div class="play"><button type="button" id="play" aria-label="从 1969 年开始播放"><i></i></button><p><b id="ex-y">2026</b><span id="ex-k">987 公里 · 31 条线</span></p></div>
     <input type="range" id="yr" min="1969" max="2026" step="1" value="2026" aria-label="年份">
     <div class="chips" id="chips" role="group" aria-label="只看某几条线"></div>
   </div>
@@ -285,7 +297,7 @@
 
 <div class="cover">
 <section class="lines" id="lines">
-  <h2>三十条线，同一把尺子</h2>
+  <h2>三十一条线，同一把尺子</h2>
   <p class="sub">按通车先后排列，比例相同，上北下南。点一条，回到三维线网里单独看它。</p>
   <ol id="grid"></ol>
 </section>
@@ -294,9 +306,9 @@
 <section class="next" id="next">
   <div class="next-in">
     <h2>下一圈</h2>
-    <p>图上最外面那圈虚线，是 22 号线（平谷线）。红庙到平谷约 78 公里，20 座车站，其中 5 座在河北。截至 2026 年 12 月 23 日，它还没有开通，报道的说法是“开通在即”。</p>
-    <p>按照规划，到 2030 年，北京城市轨道交通运营里程要达到 1050 公里以上。</p>
-    <ul class="todo"><li><b>22 号线</b><span>约 78 公里</span></li><li><b>1 号线支线</b><span>21 公里</span></li><li><b>副中心 M101 线一期</b><span>18.1 公里</span></li><li><b>3 号线一期剩余段</b></li><li><b>28 号线（CBD 线）</b></li><li><b>13 号线扩能提升</b></li></ul>
+    <p>到 22 号线为止，路网约 987 公里。按照规划，到 2030 年要达到 1050 公里以上，至少还差 63 公里，就是最外面那圈虚线。</p>
+    <h3>正在修的</h3>
+    <ul class="todo"><li><b>1 号线支线</b><span>21 公里</span></li><li><b>副中心 M101 线一期</b><span>18.1 公里</span></li><li><b>3 号线一期剩余段</b></li><li><b>28 号线（CBD 线）</b></li><li><b>13 号线扩能提升</b></li><li><b>大兴机场线北延，到丽泽商务区</b></li><li><b>22 号线西延，到东大桥</b></li></ul>
     <a class="cta" href="#top"><span>从头再看一遍</span></a>
   </div>
 </section>
@@ -306,20 +318,20 @@
   <div class="foot">
     <div>
       <h2>关于这个网站</h2>
-      <p>非官方作品，与北京地铁的建设和运营单位无关。数据截至 2026 年 12 月 23 日。</p>
+      <p>非官方作品，与北京地铁的建设和运营单位无关。数据整理于 2026 年 12 月 23 日，已计入 12 月 26 日开通的 22 号线；987 公里是 909 公里加上它的约 78 公里，等官方公布总里程后再更新。</p>
       <p>线路走向来自 OpenStreetMap，© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 贡献者</a>，按 ODbL 授权使用。地形来自 <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>，高度夸张 3.2 倍。车站开通日期整理自维基百科，和新闻报道核对过。</p>
       <p>年轮里的每一圈都由真实长度的轨道盘成；圈形的起伏取自路网在各个方向上伸出的远近。线路用各自的标识色，为了在深色背景上看清，调亮了一些。</p>
-      <p>1987 年以前，南礼士路到长椿街之间的直通线没有现成的走向数据，图上是示意。车站数 423 座，换乘站只算一次。</p>
+      <p>1987 年以前，南礼士路到长椿街之间的直通线没有现成的走向数据，图上是示意。车站数 440 座，换乘站只算一次，不含施工封闭的八角游乐园。</p>
       <p>字体：朱雀仿宋（压窄为长仿宋）、Mona Sans、思源黑体，均按 <a href="fonts/OFL.txt" target="_blank" rel="noopener">SIL OFL 1.1</a> 授权使用。</p>
     </div>
     <div>
       <h2>资料来源</h2>
-      <ul class="src"><li><a href="https://www.rmlt.com.cn/2014/0520/269980_3.shtml" target="_blank" rel="noopener">中国经济周刊：王梦恕谈 1 号线修建（深埋方案、改图）</a></li><li><a href="https://www.rmlt.com.cn/2014/0520/269980_4.shtml" target="_blank" rel="noopener">中国经济周刊：1965 年开工、代号 401</a></li><li><a href="https://www.12371.cn/2021/09/15/VIDE1631663282146304.shtml" target="_blank" rel="noopener">央视网：1981 年 9 月 15 日正式验收</a></li><li><a href="https://www.bjnews.com.cn/detail/1754487437129262.html" target="_blank" rel="noopener">新京报：历年线路开通一览</a></li><li><a href="https://www.nbd.com.cn/articles/2009-09-29/245179.html" target="_blank" rel="noopener">每日经济新闻：4 号线与 PPP</a></li><li><a href="https://www.chinanews.com.cn/auto/2010/12-30/2757693.shtml" target="_blank" rel="noopener">中新网：2010 年五条线同时开通</a></li><li><a href="https://travel.sina.cn/domestic/news/2011-12-31/detail-ifxprupc9864185.d.html" target="_blank" rel="noopener">新浪：2011 年底里程</a></li><li><a href="https://www.xinhuanet.com/politics/subwayup/index.html" target="_blank" rel="noopener">新华网：北京地铁历年发展</a></li><li><a href="https://www.chinanews.com.cn/cj/2015/12-26/7689176.shtml" target="_blank" rel="noopener">中新网：2015 年底里程</a></li><li><a href="https://finance.ifeng.com/c/7Zy5qgwsmxh" target="_blank" rel="noopener">凤凰网：2016 年底里程</a></li><li><a href="https://www.xinhuanet.com/politics/2017-12/30/c_1122188643.htm" target="_blank" rel="noopener">新华网：2017 年三线开通</a></li><li><a href="https://www.xinhuanet.com/politics/2018-12/30/c_1123928959.htm" target="_blank" rel="noopener">新华网：2018 年底里程</a></li><li><a href="https://www.bjnews.com.cn/detail/157732272515534.html" target="_blank" rel="noopener">新京报：2019 年底里程</a></li><li><a href="https://news.bjd.com.cn/2021/12/31/10024746.shtml" target="_blank" rel="noopener">北京日报：2021 年九条线（段）开通</a></li><li><a href="https://www.bjnews.com.cn/detail/1703841297129762.html" target="_blank" rel="noopener">新京报：2023 年底里程</a></li><li><a href="https://www.news.cn/20241215/d0552292ad414fa1b84473a811268d8b/c.html" target="_blank" rel="noopener">新华网：2024 年 3 号线、12 号线</a></li><li><a href="https://www.news.cn/politics/20251227/8a8a565dc43d48ae854cd05267ed9288/c.html" target="_blank" rel="noopener">新华网：2025 年 18 号线等开通</a></li><li><a href="https://www.chinanews.com.cn/gsztc/2026/01-15/10552275.shtml" target="_blank" rel="noopener">中新网：2025 年客运量</a></li><li><a href="https://www.chinanews.com.cn/sh/2026/12-23/10753570.shtml" target="_blank" rel="noopener">中新网：22 号线开通在即</a></li><li><a href="https://www.21jingji.com/article/20261222/herald/67ce69641986f5516b4b3f0bd757f95e.html" target="_blank" rel="noopener">21 世纪经济报道：22 号线</a></li><li><a href="https://news.bjd.com.cn/2026/11/22/12039841.shtml" target="_blank" rel="noopener">北京日报：“十五五”轨道交通目标</a></li><li><a href="https://hope.huanqiu.com/article/9CaKrnJFFLv" target="_blank" rel="noopener">环球网：历年票价</a></li><li><a href="https://zh.wikipedia.org/wiki/北京地铁" target="_blank" rel="noopener">维基百科：北京地铁</a></li><li><a href="https://zh.wikipedia.org/wiki/北京地铁一期工程" target="_blank" rel="noopener">维基百科：北京地铁一期工程</a></li><li><a href="https://zh.wikipedia.org/wiki/北京地铁车站列表" target="_blank" rel="noopener">维基百科：北京地铁车站列表</a></li></ul>
+      <ul class="src"><li><a href="https://www.rmlt.com.cn/2014/0520/269980_3.shtml" target="_blank" rel="noopener">中国经济周刊：王梦恕谈 1 号线修建（深埋方案、改图）</a></li><li><a href="https://www.rmlt.com.cn/2014/0520/269980_4.shtml" target="_blank" rel="noopener">中国经济周刊：1965 年开工、代号 401</a></li><li><a href="https://www.12371.cn/2021/09/15/VIDE1631663282146304.shtml" target="_blank" rel="noopener">央视网：1981 年 9 月 15 日正式验收</a></li><li><a href="https://www.bjnews.com.cn/detail/1754487437129262.html" target="_blank" rel="noopener">新京报：历年线路开通一览</a></li><li><a href="https://www.nbd.com.cn/articles/2009-09-29/245179.html" target="_blank" rel="noopener">每日经济新闻：4 号线与 PPP</a></li><li><a href="https://www.chinanews.com.cn/auto/2010/12-30/2757693.shtml" target="_blank" rel="noopener">中新网：2010 年五条线同时开通</a></li><li><a href="https://travel.sina.cn/domestic/news/2011-12-31/detail-ifxprupc9864185.d.html" target="_blank" rel="noopener">新浪：2011 年底里程</a></li><li><a href="https://www.xinhuanet.com/politics/subwayup/index.html" target="_blank" rel="noopener">新华网：北京地铁历年发展</a></li><li><a href="https://www.chinanews.com.cn/cj/2015/12-26/7689176.shtml" target="_blank" rel="noopener">中新网：2015 年底里程</a></li><li><a href="https://finance.ifeng.com/c/7Zy5qgwsmxh" target="_blank" rel="noopener">凤凰网：2016 年底里程</a></li><li><a href="https://www.xinhuanet.com/politics/2017-12/30/c_1122188643.htm" target="_blank" rel="noopener">新华网：2017 年三线开通</a></li><li><a href="https://www.xinhuanet.com/politics/2018-12/30/c_1123928959.htm" target="_blank" rel="noopener">新华网：2018 年底里程</a></li><li><a href="https://www.bjnews.com.cn/detail/157732272515534.html" target="_blank" rel="noopener">新京报：2019 年底里程</a></li><li><a href="https://news.bjd.com.cn/2021/12/31/10024746.shtml" target="_blank" rel="noopener">北京日报：2021 年九条线（段）开通</a></li><li><a href="https://www.bjnews.com.cn/detail/1703841297129762.html" target="_blank" rel="noopener">新京报：2023 年底里程</a></li><li><a href="https://www.news.cn/20241215/d0552292ad414fa1b84473a811268d8b/c.html" target="_blank" rel="noopener">新华网：2024 年 3 号线、12 号线</a></li><li><a href="https://www.news.cn/politics/20251227/8a8a565dc43d48ae854cd05267ed9288/c.html" target="_blank" rel="noopener">新华网：2025 年 18 号线等开通</a></li><li><a href="https://www.chinanews.com.cn/gsztc/2026/01-15/10552275.shtml" target="_blank" rel="noopener">中新网：2025 年客运量</a></li><li><a href="https://www.bjnews.com.cn/detail/1798014985129170.html" target="_blank" rel="noopener">新京报：22 号线开通后，运营线路达 31 条</a></li><li><a href="https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261207_4973069.html" target="_blank" rel="noopener">首都之窗：22 号线的里程、车站和换乘</a></li><li><a href="https://news.bjd.com.cn/2026/02/02/11560950.shtml" target="_blank" rel="noopener">京报网：2026 年在建线路</a></li><li><a href="https://www.21jingji.com/article/20261222/herald/67ce69641986f5516b4b3f0bd757f95e.html" target="_blank" rel="noopener">21 世纪经济报道：22 号线</a></li><li><a href="https://news.bjd.com.cn/2026/11/22/12039841.shtml" target="_blank" rel="noopener">北京日报：“十五五”轨道交通目标</a></li><li><a href="https://hope.huanqiu.com/article/9CaKrnJFFLv" target="_blank" rel="noopener">环球网：历年票价</a></li><li><a href="https://zh.wikipedia.org/wiki/北京地铁" target="_blank" rel="noopener">维基百科：北京地铁</a></li><li><a href="https://zh.wikipedia.org/wiki/北京地铁一期工程" target="_blank" rel="noopener">维基百科：北京地铁一期工程</a></li><li><a href="https://zh.wikipedia.org/wiki/北京地铁车站列表" target="_blank" rel="noopener">维基百科：北京地铁车站列表</a></li></ul>
     </div>
   </div>
 </footer>
-<script src="js/data.js"></script>
-<script src="js/scene.js"></script>
-<script src="js/app.js"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/scene.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>

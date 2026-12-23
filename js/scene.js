@@ -100,7 +100,7 @@
           len += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
           cum.push(len);
         }
-        const o = { li, si, t: s[2] ? dec(s[2]) : 2026.995, flag: s[6] || 0, p, cum, len, s0 };
+        const o = { li, si, t: s[2] ? dec(s[2]) : 2027.5, flag: s[6] || 0, p, cum, len, s0 };
         s0 += len;
         const last = runs[runs.length - 1];
         if (o.t < 1970 && runs.p1) {
@@ -118,7 +118,7 @@
     const reach = new Float32Array(72).fill(4);
     runs.forEach(
       (r) =>
-        r.t < 2026.9 &&
+        r.t < 2027 &&
         r.secs.forEach((s) =>
           s.p.forEach(([x, z]) => {
             const b = Math.floor(((Math.atan2(-z, x) / TAU + 1) % 1) * 72) % 72;
@@ -146,7 +146,7 @@
       return (soft[i % 72] * (1 - f) + soft[(i + 1) % 72] * f) / mean - 1;
     };
 
-    const total = runs.reduce((a, r) => a + (r.t < 2026.9 ? r.secs.reduce((x, s) => x + s.len, 0) : 0), 0);
+    const total = runs.reduce((a, r) => a + (r.t < 2027 ? r.secs.reduce((x, s) => x + s.len, 0) : 0), 0);
     const yearKm = {};
     runs.forEach((r) => {
       const y = Math.floor(r.t);
@@ -164,7 +164,7 @@
       r.gap = g;
       prev = r.t;
     });
-    const gapAll = runs.filter((r) => r.t < 2026.9).pop().gap,
+    const gapAll = runs.filter((r) => r.t < 2027).pop().gap,
       R0 = 0.05;
 
     const ringAt = (c, gap, yv) => {

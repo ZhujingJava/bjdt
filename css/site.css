@@ -1,32 +1,32 @@
 /* 北京地铁年轮 */
 @font-face {
   font-family: 'MA Fangsong';
-  src: url(../fonts/ma-fangsong.woff2) format('woff2');
+  src: url(../fonts/ma-fangsong.woff2?v=2) format('woff2');
   font-display: block;
   unicode-range: U+2018-FFFF;
 }
 @font-face {
   font-family: 'MA Fangsong';
-  src: url(../fonts/ma-head-latin.woff2) format('woff2');
+  src: url(../fonts/ma-head-latin.woff2?v=2) format('woff2');
   font-display: block;
   unicode-range: U+20-7E, U+B0-D7, U+2013-2014;
 }
 @font-face {
   font-family: 'MA Num';
-  src: url(../fonts/ma-num.woff2) format('woff2');
+  src: url(../fonts/ma-num.woff2?v=2) format('woff2');
   font-weight: 200 900;
   font-stretch: 75% 125%;
   font-display: swap;
 }
 @font-face {
   font-family: 'MA Text';
-  src: url(../fonts/ma-text-400.woff2) format('woff2');
+  src: url(../fonts/ma-text-400.woff2?v=2) format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: 'MA Text';
-  src: url(../fonts/ma-text-500.woff2) format('woff2');
+  src: url(../fonts/ma-text-500.woff2?v=2) format('woff2');
   font-weight: 500 700;
   font-display: swap;
 }
@@ -476,10 +476,35 @@ h1 b {
     opacity: 1;
   }
 }
-.hero-n {
+.hero-b {
   position: absolute;
   left: var(--pad);
-  bottom: 34px;
+  bottom: 26px;
+}
+.hero-b p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.hero-b a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+  color: var(--ink2);
+  text-decoration: none;
+}
+.hero-b a::before {
+  content: '';
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: #fec4ce;
+}
+.hero-b a:hover {
+  color: var(--ink);
+}
+.hero-n {
   display: flex;
   gap: 38px;
 }
@@ -1375,15 +1400,20 @@ tbody th {
 .next p {
   margin-top: 1.2rem;
 }
+.next h3 {
+  margin-top: 1.7rem;
+  font: 400 15px/1.4 var(--text);
+  color: var(--ink2);
+}
 .todo {
-  margin-top: 1.8rem;
+  margin-top: 0.7rem;
   border-top: 1px solid var(--hair);
 }
 .todo li {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 10px 0;
+  padding: 8px 0;
   border-bottom: 1px solid var(--hair);
   line-height: 1.6;
 }
@@ -1545,7 +1575,7 @@ tbody th {
   }
   .hero {
     justify-content: flex-end;
-    padding-bottom: 92px;
+    padding-bottom: 116px;
   }
   .hero-in {
     padding: 0;
@@ -1563,8 +1593,16 @@ tbody th {
   .cta {
     margin-top: 1.4rem;
   }
+  .hero-b {
+    bottom: 14px;
+  }
+  .hero-b p {
+    margin-top: 2px;
+  }
+  .hero-b a {
+    min-height: 40px;
+  }
   .hero-n {
-    bottom: 24px;
     gap: 24px;
   }
   .hero-n dd {
@@ -1716,6 +1754,12 @@ tbody th {
   }
 }
 @media (min-width: 900px) and (max-height: 820px) {
+  .hero {
+    padding-bottom: 96px;
+  }
+  h1 b {
+    font-size: min(20vw, 32vh);
+  }
   .hint,
   .form-n {
     display: none;
@@ -1757,7 +1801,18 @@ tbody th {
 }
 .no-gl body,
 html:not(.js) body {
-  background: var(--bg) url(../img/poster.jpg) center / cover fixed;
+  background: var(--bg) url(../img/poster.jpg?v=2) center / cover fixed;
+}
+@media (min-width: 900px) {
+  .no-gl body::before,
+  html:not(.js) body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 80%, rgba(9, 12, 16, 0.9) 94%);
+  }
 }
 .no-gl #rail li:has(a[href='#pace']) {
   display: none;
