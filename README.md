@@ -21,10 +21,38 @@
 | `js/app.js` | 滚动时间线、柱图、路网探索、车站查询；每年年底的里程在文件开头的 `OFF` |
 | `fonts/` | 字体子集 |
 | `tools/subset_fonts.py` | 重新生成字体子集 |
+| `tools/render_video.mjs` | 把网站渲染成视频 |
 
 字体只包含页面用到的字。页面里加了新字，要重新运行 `python3 tools/subset_fonts.py 源字体目录`，否则新字会用系统字体显示。需要哪些源字体，写在脚本开头。
 
 改了 `css/`、`js/` 或 `fonts/` 里的文件，把 `index.html` 和 `css/site.css` 里的 `?v=` 数字一起加 1，访客才不会看到旧缓存。
+
+## 渲染成视频
+
+需要 Google Chrome、Node.js 20 以上和 ffmpeg，电脑要有显卡，M 系列芯片的 Mac 就可以。
+
+```bash
+brew install node ffmpeg        # Mac；其他系统用各自的安装方式
+cd tools
+npm install
+node render_video.mjs --test    # 先渲染 1 秒，看效果，估算全片要多久
+node render_video.mjs           # 横屏 4K 60 帧，约 2 分 10 秒
+```
+
+成片在 `video/` 里。常用选项：
+
+| 选项 | 作用 |
+| --- | --- |
+| `--portrait` | 竖屏 9:16 |
+| `--full` | 保留每个节点的正文，约 3 分 45 秒 |
+| `--quality 1080` | 1080p，渲染更快 |
+| `--music 文件` | 加配乐，结尾自动淡出 |
+| `--from 30 --to 40` | 只渲染第 30 到 40 秒 |
+| `--still 5` | 导出第 5 秒的图片，可以做封面 |
+
+其余选项见 `node render_video.mjs --help`。镜头顺序和每段的秒数在脚本的 `plan` 里改。
+
+画面是一帧一帧截下来的，电脑慢只会多等一会儿，不会掉帧。按 Ctrl+C 停下时，已渲染的部分会保存。片尾有地图数据的署名，发布时请保留。
 
 ## 数据和授权
 
