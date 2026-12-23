@@ -1,32 +1,32 @@
 /* 北京地铁年轮 */
 @font-face {
   font-family: 'MA Fangsong';
-  src: url(../fonts/ma-fangsong.woff2?v=2) format('woff2');
+  src: url(../fonts/ma-fangsong.woff2?v=3) format('woff2');
   font-display: block;
   unicode-range: U+2018-FFFF;
 }
 @font-face {
   font-family: 'MA Fangsong';
-  src: url(../fonts/ma-head-latin.woff2?v=2) format('woff2');
+  src: url(../fonts/ma-head-latin.woff2?v=3) format('woff2');
   font-display: block;
   unicode-range: U+20-7E, U+B0-D7, U+2013-2014;
 }
 @font-face {
   font-family: 'MA Num';
-  src: url(../fonts/ma-num.woff2?v=2) format('woff2');
+  src: url(../fonts/ma-num.woff2?v=3) format('woff2');
   font-weight: 200 900;
   font-stretch: 75% 125%;
   font-display: swap;
 }
 @font-face {
   font-family: 'MA Text';
-  src: url(../fonts/ma-text-400.woff2?v=2) format('woff2');
+  src: url(../fonts/ma-text-400.woff2?v=3) format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: 'MA Text';
-  src: url(../fonts/ma-text-500.woff2?v=2) format('woff2');
+  src: url(../fonts/ma-text-500.woff2?v=3) format('woff2');
   font-weight: 500 700;
   font-display: swap;
 }
@@ -1801,7 +1801,7 @@ tbody th {
 }
 .no-gl body,
 html:not(.js) body {
-  background: var(--bg) url(../img/poster.jpg?v=2) center / cover fixed;
+  background: var(--bg) url(../img/poster.jpg?v=3) center / cover fixed;
 }
 @media (min-width: 900px) {
   .no-gl body::before,
